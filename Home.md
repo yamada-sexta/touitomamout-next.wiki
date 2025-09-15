@@ -5,7 +5,7 @@ Welcome to the touitomamout wiki!
 ### Installation
 
 ```bash
-npm ci
+bun ci
 ```
 
 ### Local Development

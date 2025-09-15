@@ -1,4 +1,4 @@
----
+<!-- ---
 sidebar_position: 5
 title: Configure with Manual sync
 tags: [
@@ -7,7 +7,7 @@ tags: [
 ]
 ---
 import SectionPullInstallProject from "./sections/_section_pull_install_project.md"
-import TipFileGenerator from "./sections/_tip-file-generator.md"
+import TipFileGenerator from "./sections/_tip-file-generator.md" -->
 
 # 👏️️ Manual sync configuration
 

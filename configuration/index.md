@@ -1,10 +1,10 @@
----
+<!-- ---
 sidebar_position: 1
 title: "Get Started"
 ---
 
 import Platforms from "@site/src/components/platforms";
-
+ -->
 
 # Get Started
 

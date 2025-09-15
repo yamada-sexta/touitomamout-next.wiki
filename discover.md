@@ -1,8 +1,3 @@
----
-title: Introduction
-sidebar_position: 1
----
-
 # Discover Touitomamout 👀
 
 Let's discover Touitomamout in less than ⏲️ **5** minutes!

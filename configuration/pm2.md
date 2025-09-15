@@ -1,4 +1,4 @@
----
+<!-- ---
 sidebar_position: 4
 title: Configure with PM2
 tags: [
@@ -7,7 +7,7 @@ tags: [
 ]
 ---
 import SectionPullInstallProject from "./sections/_section_pull_install_project.md"
-import TipFileGenerator from "./sections/_tip-file-generator.md"
+import TipFileGenerator from "./sections/_tip-file-generator.md" -->
 
 # ⏲️ PM2 configuration
 

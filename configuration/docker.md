@@ -1,4 +1,4 @@
----
+<!-- ---
 sidebar_position: 2
 title: Configure with Docker
 tags: [
@@ -6,7 +6,7 @@ tags: [
   'docker',
 ]
 ---
-import TipFileGenerator from "./sections/_tip-file-generator.md"
+import TipFileGenerator from "./sections/_tip-file-generator.md" -->
 
 # 🐳 Docker configuration
 

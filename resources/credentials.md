@@ -1,7 +1,3 @@
----
-title: Credentials
----
-
 # Credentials
 
 To authenticate with the different platforms, you have to provide credentials. You'll find here the list of all the credentials by platform.

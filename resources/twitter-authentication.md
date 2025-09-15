@@ -1,7 +1,3 @@
----
-title: Twitter autentication
----
-
 # Twitter Authentication
 
 Touitomamout leverages the [Twitter Scrapper](https://github.com/the-convocation/twitter-scraper) project to

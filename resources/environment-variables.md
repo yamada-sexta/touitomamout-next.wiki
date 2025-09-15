@@ -1,7 +1,3 @@
----
-title: Environment variables
----
-
 # Environment variables
 
 To configure the application, you have to provide environment variables. You'll find here the list of all the

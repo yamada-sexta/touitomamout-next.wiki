@@ -13,12 +13,6 @@ Here are an overview of the Touitomamout features.
 | **Mastodon 🦣** | ✅    | ✅      | ✅      | ✅    | ✅ (optional) |
 | **Bluesky ☁️**  | ✅    | ✅      | ✅      | ✅    | ✅ (optional) |
 
-:::note
-
-Videos are not supported on Bluesky yet. But it will be soon 🤞! Until then, tweets containing videos will
-be synced without the media. If no text and no compatible media is found, the post will be skipped during sync.
-:::
-
 ## How is synchronization working?
 
 ### Content synchronization

@@ -6,12 +6,7 @@ Welcome to the Touitomamout wiki!
 
 ### Installation
 
-Run directly
-```bash
-bun ci
-```
-
-Run with docker:
+Run with docker (recommended):
 ```yml
 services:
   touitomamout:
@@ -23,6 +18,12 @@ services:
       - STORAGE_DIR=/data
     volumes:
       - ./data:/data
+```
+
+
+Install on the system
+```bash
+bun ci
 ```
 
 ### Local Development

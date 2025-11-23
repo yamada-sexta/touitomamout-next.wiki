@@ -13,6 +13,7 @@ These variables configure the Twitter account used as the source for synchroniza
 | `TWITTER_PASSWORD`          |   N/A   | The password for authenticating with the Twitter scraper. |
 
 > **Important Notes:**
+>
 > * **Authentication:** While `TWITTER_USERNAME` and `TWITTER_PASSWORD` are optional, they are **highly recommended**. Without authentication, synchronization may be severely rate-limited or non-functional.
 > * **Account Safety:** Using a dedicated secondary "burner" account for authentication is advised to mitigate risks associated with automated scraping.
 > * **MFA Limitations:** Accounts with Multi-Factor Authentication (MFA) enabled cannot be used, as the scraper does not support MFA verification.
@@ -29,6 +30,7 @@ Configure the credentials for the platforms you wish to sync to.
 | `MASTODON_ACCESS_TOKEN` |        N/A        | The access token required to authenticate sync requests. |
 
 > **How to obtain an Access Token:**
+>
 > 1. Go to your instance's application settings: `https://{yourinstance.tld}/settings/applications/new`.
 > 2. Create a new application with the following scopes:
 >    * `read:accounts`: To retrieve your account details.
@@ -67,6 +69,7 @@ Configure the credentials for the platforms you wish to sync to.
 | `DISCORD_WEBHOOK_URL` |   N/A   | The full Webhook URL provided by Discord. |
 
 > **How to obtain a Webhook URL:**
+>
 > 1. In the Discord desktop app, select the target channel and click the gear icon (`Edit Channel`).
 > 2. Navigate to `Integrations -> Webhooks -> New Webhook`.
 > 3. Select the newly created webhook and click `Copy Webhook URL`.
@@ -99,19 +102,19 @@ These settings control the application's runtime behavior and local storage.
 | `SYNC_DRY_RUN`       |    `false`    | If `true`, processes data but **does not** post to destination platforms.              |
 | `TOUITOMAMOUT_DEBUG` |    `false`    | Enables verbose debug logging for troubleshooting.                                     |
 
-
 ## Multi-Account Setup
 
 Touitomamout-next supports synchronizing multiple Twitter accounts to different destination platforms. To set up multiple accounts, you can duplicate the environment variable blocks for each account, appending a numerical suffix to the variable names for each additional account.
 
-- The first account uses variables with no number suffix.
-- The second account uses variables with the suffix 1.
-- The third account uses variables with the suffix 2, and so on.
+* The first account uses variables with no number suffix.
+* The second account uses variables with the suffix 1.
+* The third account uses variables with the suffix 2, and so on.
 
 You can mix and match which platforms each account posts as well.
 
 It might be a bit confusing to just read about it, so here is a sample `.env` file for three accounts:
-```bash
+
+```env
 # FIRST ACCOUNT (0)
 TWITTER_HANDLE=FirstXHandle
 # This account will post to Bluesky and Discord

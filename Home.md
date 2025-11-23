@@ -5,7 +5,21 @@ Welcome to the Touitomamout wiki!
 ## Get started
 
 ### Docker
+
 Run with docker (recommended):
+
+Your directory should look like this before running the application:
+
+```
+touitomamout/
+├── docker-compose.yml
+├── .env
+└── data/
+    └── next/
+```
+
+Create a `docker-compose.yml` file with the following content:
+
 ```yml
 services:
   touitomamout:
@@ -20,7 +34,9 @@ services:
 ```
 
 ### Run with Bun
+
 Make sure you have [Bun](https://bun.sh/) installed, then run:
+
 ```bash
 bun run ./src/index.ts
 ```

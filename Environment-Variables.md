@@ -1,36 +1,33 @@
 # Environment variables
 
 To configure the application, you have to provide environment variables. You'll find here the list of all the
-environment variables by usage. `(📌 means the variable is required for the context where it is defined)`
+environment variables by usage.
 
-## Core variables
+## Twitter
 
-| Variable            |      Default       | Category          | Description                                                                                |
-|---------------------|:------------------:|-------------------|--------------------------------------------------------------------------------------------|
-| `TWITTER_HANDLE` 📌 |         ∅          | **Twitter**::data | The twitter username you want to sync.                                                     |
-| `TWITTER_USERNAME`  |         ∅          | **Twitter**::auth | The twitter username used to log into twitter.                                             |
-| `TWITTER_PASSWORD`  |         ∅          | **Twitter**::auth | The twitter password used to log into twitter.                                             |
+| Variable            |      Default       |  Description                                                                                |
+|---------------------|:------------------:|--------------------------------------------------------------------------------------------|
+| `TWITTER_HANDLE` (Required) |  N/A  | **Twitter**::data | The twitter username you want to sync.                                                     |
+| `TWITTER_USERNAME`  | N/A   | **Twitter**::auth | The twitter username used to log into twitter.                                             |
+| `TWITTER_PASSWORD`  |   N/A | **Twitter**::auth | The twitter password used to log into twitter.                                             |
+
+> Even though `TWITTER_USERNAME` & `TWITTER_PASSWORD` are optional, these variables are **_highly_** recommended. Using a secondary account you don't care about is recommended.
+> 
+> **Learn more about [Authentication against Twitter API](./twitter-authentication).**
 
 
-:::caution Twitter auth
-
-Even if `TWITTER_USERNAME` & `TWITTER_PASSWORD` are optional, these variables are **_highly_** recommended. Using a secondary account you don't care about is recommended.
-
-**Learn more about [Authentication against Twitter API](./twitter-authentication).**
-:::
-
-## To sync to Mastodon 🦣
+## Mastodon
 
 | Variable                   | Default | Category                                                                 | Description                                                   |
 |----------------------------|:-------:|--------------------------------------------------------------------------|---------------------------------------------------------------|
-| 📌 `MASTODON_INSTANCE`     |    ∅    | ![**Mastodon**::auth](https://img.shields.io/badge/Mastodon-Auth-6364FF) | The mastodon instance the account is registered on.           |
-| 📌 `MASTODON_ACCESS_TOKEN` |    ∅    | ![**Mastodon**::auth](https://img.shields.io/badge/Mastodon-Auth-6364FF) | The mastodon access token to authenticated the sync requests. |
+|  `MASTODON_INSTANCE` (Required)    |    N/A    | ![**Mastodon**::auth](https://img.shields.io/badge/Mastodon-Auth-6364FF) | The mastodon instance the account is registered on.           |
+| (Required) `MASTODON_ACCESS_TOKEN`(Required) |    N/A    | ![**Mastodon**::auth](https://img.shields.io/badge/Mastodon-Auth-6364FF) | The mastodon access token to authenticated the sync requests. |
 
-## To sync to Bluesky ☁️
+## Bluesky
 
-| Variable                | Default | Category                                                               | Description                                                                                                        |
-|-------------------------|:-------:|------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------|
-| 📌 `BLUESKY_INSTANCE`   |    ∅    | ![**Bluesky**::auth](https://img.shields.io/badge/Bluesky-Auth-0085ff) | The bluesky instance the account is registered on.<br/>_(eg: `bsky.social`)_                                       |
+| Variable                | Default |  Description                                                                                                        |
+|-------------------------|:-------:|--------------------------------------------------------------------------------------------------------------------|
+| `BLUESKY_INSTANCE`   |    bsky.social    | The bluesky instance the account is registered on.<br/>_(eg: `bsky.social`)_                                       |
 | 📌 `BLUESKY_IDENTIFIER` |    ∅    | ![**Bluesky**::auth](https://img.shields.io/badge/Bluesky-Auth-0085ff) | The bluesky user identifier.<br/>_(eg: `handle.bsky.social`)_                                                      |
 | 📌 `BLUESKY_PASSWORD`   |    ∅    | ![**Bluesky**::auth](https://img.shields.io/badge/Bluesky-Auth-0085ff) | The bluesky password.<br/>_(Can be a user password or an [app password](https://bsky.app/settings/app-passwords))_ |
 

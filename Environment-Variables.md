@@ -1,76 +1,76 @@
-# Environment variables
+# Environment Variables
 
-To configure the application, you have to provide environment variables. You'll find here the list of all the
-environment variables by usage.
+To configure the application, you must provide environment variables. Below is a comprehensive list of all available configuration options, categorized by usage.
 
-## Twitter
+## Twitter (Source)
 
-| Variable            |      Default       |  Description                                                                                |
-|---------------------|:------------------:|--------------------------------------------------------------------------------------------|
-| `TWITTER_HANDLE` (Required) |  N/A  | **Twitter**::data | The twitter username you want to sync.                                                     |
-| `TWITTER_USERNAME`  | N/A   | **Twitter**::auth | The twitter username used to log into twitter.                                             |
-| `TWITTER_PASSWORD`  |   N/A | **Twitter**::auth | The twitter password used to log into twitter.                                             |
+These variables configure the Twitter account used as the source for synchronization.
 
-> Even though `TWITTER_USERNAME` & `TWITTER_PASSWORD` are optional, these variables are **_highly_** recommended. Using a secondary account you don't care about is recommended.
-> 
-> **Learn more about [Authentication against Twitter API](./twitter-authentication).**
+| Variable | Default | Description |
+| :--- | :---: | :--- |
+| `TWITTER_HANDLE` (Required) | N/A | The Twitter username you wish to sync posts from. |
+| `TWITTER_USERNAME` | N/A | The username used to authenticate with the Twitter scraper. |
+| `TWITTER_PASSWORD` | N/A | The password used to authenticate with the Twitter scraper. |
 
+> **Note:** While `TWITTER_USERNAME` and `TWITTER_PASSWORD` are technically optional, they are **highly recommended**. Without authentication, synchronization may be severely rate-limited or non-functional. Using a secondary "burner" account for authentication is advised.
 
-## Mastodon
+## Destination Platforms
 
-| Variable                   | Default | Category                                                                 | Description                                                   |
-|----------------------------|:-------:|--------------------------------------------------------------------------|---------------------------------------------------------------|
-|  `MASTODON_INSTANCE` (Required)    |    N/A    | ![**Mastodon**::auth](https://img.shields.io/badge/Mastodon-Auth-6364FF) | The mastodon instance the account is registered on.           |
-| (Required) `MASTODON_ACCESS_TOKEN`(Required) |    N/A    | ![**Mastodon**::auth](https://img.shields.io/badge/Mastodon-Auth-6364FF) | The mastodon access token to authenticated the sync requests. |
+Configure the credentials for the platforms you wish to sync to.
 
-## Bluesky
+### Mastodon
 
-| Variable                | Default |  Description                                                                                                        |
-|-------------------------|:-------:|--------------------------------------------------------------------------------------------------------------------|
-| `BLUESKY_INSTANCE`   |    bsky.social    | The bluesky instance the account is registered on.<br/>_(eg: `bsky.social`)_                                       |
-| 📌 `BLUESKY_IDENTIFIER` |    ∅    | ![**Bluesky**::auth](https://img.shields.io/badge/Bluesky-Auth-0085ff) | The bluesky user identifier.<br/>_(eg: `handle.bsky.social`)_                                                      |
-| 📌 `BLUESKY_PASSWORD`   |    ∅    | ![**Bluesky**::auth](https://img.shields.io/badge/Bluesky-Auth-0085ff) | The bluesky password.<br/>_(Can be a user password or an [app password](https://bsky.app/settings/app-passwords))_ |
+| Variable | Default | Description |
+| :--- | :---: | :--- |
+| `MASTODON_INSTANCE` | `mastodon.social` | The Mastodon instance domain (e.g., `mstdn.social`). |
+| `MASTODON_ACCESS_TOKEN` | N/A | The access token required to authenticate sync requests. |
 
-## Synchronization 🐝
+### Bluesky
 
-Configure here how the sync will be done.
+| Variable | Default | Description |
+| :--- | :---: | :--- |
+| `BLUESKY_INSTANCE` | `bsky.social` | The Bluesky instance domain. |
+| `BLUESKY_IDENTIFIER` | N/A | The Bluesky user handle (e.g., `user.bsky.social`) or email. |
+| `BLUESKY_PASSWORD` | N/A | The Bluesky password. An [App Password](https://bsky.app/settings/app-passwords) is recommended. |
 
-| Variable                  | Default | Category                                                                 | Description                                |
-|---------------------------|:-------:|--------------------------------------------------------------------------|--------------------------------------------|
-| 📌 `SYNC_MASTODON`        |  false  | ![**Sync**::platform](https://img.shields.io/badge/Sync-Platform-e8e8e8) | Whether run the sync to Mastodon.          |
-| 📌 `SYNC_BLUESKY`         |  false  | ![**Sync**::platform](https://img.shields.io/badge/Sync-Platform-e8e8e8) | Whether run the sync to Bluesky.           |                                            |
-| `SYNC_PROFILE_NAME`       |  false  | ![**Sync**::profile](https://img.shields.io/badge/Sync-Profile-yellow)   | Whether sync the profile name.             |
-| `SYNC_PROFILE_DESCRIPTION` |  false  | ![**Sync**::profile](https://img.shields.io/badge/Sync-Profile-yellow)   | Whether sync the profile description.      |
-| `SYNC_PROFILE_PICTURE`    |  false  | ![**Sync**::profile](https://img.shields.io/badge/Sync-Profile-yellow)   | Whether sync the profile picture.          |
-| `SYNC_PROFILE_HEADER`     |  false  | ![**Sync**::profile](https://img.shields.io/badge/Sync-Profile-yellow)   | Whether sync the profile header (= banner). |
-| `BACKDATE_BLUESKY_POSTS`  |  true   | ![**Sync**::posts](https://img.shields.io/badge/Sync-Posts-green)        | Whether backdate the posts on Bluesky.     |
+### Misskey
 
-## Configuration with Docker 🐳
+| Variable | Default | Description |
+| :--- | :---: | :--- |
+| `MISSKEY_INSTANCE` | N/A | The Misskey instance domain. |
+| `MISSKEY_ACCESS_CODE` | N/A | The API access token for the Misskey account. |
 
-| Variable                | Default | Category                                                                 | Description                                    |
-|-------------------------|:-------:|--------------------------------------------------------------------------|------------------------------------------------|
-| 📌 `SYNC_FREQUENCY_MIN` |   30    | ![**Sync**::platform](https://img.shields.io/badge/Sync-Platform-e8e8e8) | At which frequency run the sync.               |   
-| 📌 `DAEMON`             |  false  | ![**Sync**::platform](https://img.shields.io/badge/Sync-Platform-e8e8e8) | 👀Set it to **true** to synchronize regularly. |
+### Discord (Webhook)
 
+| Variable | Default | Description |
+| :--- | :---: | :--- |
+| `DISCORD_WEBHOOK_URL` | N/A | The full Webhook URL provided by Discord. |
 
+## Synchronization Settings
 
-## Configuration with Cron ⏰
+These variables control which data is synchronized.
 
-| Variable    | Default | Category                                                                 | Description                                                                              |
-|-------------|:-------:|--------------------------------------------------------------------------|------------------------------------------------------------------------------------------|
-| 📌 `DAEMON` |  false  | ![**Sync**::platform](https://img.shields.io/badge/Sync-Platform-e8e8e8) | ⚠️ Set it to **false**. Without this, you'll get multiple instances running without end. |
+| Variable | Default | Description |
+| :--- | :---: | :--- |
+| `SYNC_MASTODON` | `true` | Enable or disable synchronization to Mastodon. |
+| `SYNC_BLUESKY` | `true` | Enable or disable synchronization to Bluesky. |
+| `SYNC_POSTS` | `true` | Enable or disable the synchronization of posts/tweets. |
+| `SYNC_PROFILE_NAME` | `true` | Automatically sync the profile display name. |
+| `SYNC_PROFILE_DESCRIPTION` | `true` | Automatically sync the profile biography/description. |
+| `SYNC_PROFILE_PICTURE` | `true` | Automatically sync the profile avatar. |
+| `SYNC_PROFILE_HEADER` | `true` | Automatically sync the profile banner image. |
+| `BACKDATE_BLUESKY_POSTS` | `true` | If true, sets the creation date on Bluesky to match the original tweet date. |
 
-## Configuration with PM2 ⏲️
+## System & Daemon Configuration
 
-| Variable                | Default | Category                                                                 | Description                      |
-|-------------------------|:-------:|--------------------------------------------------------------------------|----------------------------------|
-| 📌 `SYNC_FREQUENCY_MIN` |   30    | ![**Sync**::platform](https://img.shields.io/badge/Sync-Platform-e8e8e8) | At which frequency run the sync. |   
-| `DAEMON`                |  false  | ![**Sync**::platform](https://img.shields.io/badge/Sync-Platform-e8e8e8) | ⚠️ Set it to **false**.          |
+These settings control the application's runtime behavior, specifically when running via Docker or as a background service.
 
-## Configuration with Manual execution 👏️
-
-| Variable             | Default | Category                                                                 | Description                                                                 |
-|----------------------|:-------:|--------------------------------------------------------------------------|-----------------------------------------------------------------------------|
-| `DAEMON`             |  false  | ![**Sync**::platform](https://img.shields.io/badge/Sync-Platform-e8e8e8) | Set it to **false** for a one shot sync, to **true** to make it run again   |
-| `SYNC_FREQUENCY_MIN` |   30    | ![**Sync**::platform](https://img.shields.io/badge/Sync-Platform-e8e8e8) | At which frequency run the sync. Only apply if you set `DAEMON` to **true** |   
+| Variable | Default | Description |
+| :--- | :---: | :--- |
+| `DAEMON` | `true` | Set to `true` to keep the process running and syncing at intervals. Set to `false` for a single execution. |
+| `SYNC_FREQUENCY_MIN` | `30` | The interval (in minutes) between synchronization checks when running in daemon mode. |
+| `API_RATE_LIMIT` | `30` | The maximum number of requests allowed per defined period. |
+| `DATABASE_PATH` | `data.sqlite` | The file path for the local SQLite database used to track sync state. |
+| `SYNC_DRY_RUN` | `false` | If `true`, the application processes data but does not post to destination platforms. |
+| `TOUITOMAMOUT_DEBUG` | `false` | Enables verbose debug logging. |
 

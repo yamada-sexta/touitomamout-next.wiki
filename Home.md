@@ -65,4 +65,4 @@ MISSKEY_ACCESS_CODE=YourMisskeyApiToken # Generate this in Settings > API
 DISCORD_WEBHOOK_URL=https://discord.com/api/webhooks/1234567890/abcde-fghij
 ```
 
-Refer to the [Configuration](/Configuration) page for detailed information on setting up environment variables and customizing synchronization settings.
+Refer to the [Configuration](./Configuration) page for detailed information on setting up environment variables and customizing synchronization settings.

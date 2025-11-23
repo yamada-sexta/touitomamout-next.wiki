@@ -10,7 +10,7 @@ Run with docker (recommended):
 
 Your directory should look like this before running the application:
 
-```
+```tree
 touitomamout/
 ├── docker-compose.yml
 ├── .env

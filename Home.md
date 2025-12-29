@@ -1,14 +1,16 @@
-# Touitomamout wiki
+# Touitomamout Wiki
 
-Welcome to the Touitomamout wiki!
+Welcome to the Touitomamout wiki.
 
-## Get started
+This page explains the main ways to run Touitomamout and how to configure it.
 
-### Docker
+## Getting Started
 
-Run with docker (recommended):
+### Run with Docker (recommended)
 
-Your directory should look like this before running the application:
+Run Touitomamout using Docker for the simplest, most reproducible setup.
+
+Your directory should look like this before starting the application:
 
 ```tree
 touitomamout/
@@ -32,25 +34,53 @@ services:
       - ./data:/data
 ```
 
-### Run with Bun
+### Run with Binary Release
 
-Make sure you have [Bun](https://bun.sh/) installed, then run:
+Download the latest binary from the
+[releases page](https://github.com/yamada-sexta/touitomamout-next/releases).
 
-```bash
-bun run ./src/index.ts
+#### Linux / macOS
+
+Make the file executable:
+
+```sh
+chmod +x ./touitomamout-[platform]-[arch]
+```
+
+Create a `.env` file similar to the Docker example, or set the
+corresponding environment variables in your shell.
+
+Then run:
+
+```sh
+./touitomamout-[platform]-[arch]
 ```
 
 ### Local Development
 
-```bash
+First, make sure you have [Bun](https://bun.sh/) installed.
+
+Then clone this repository and install dependencies:
+
+```sh
+git clone https://github.com/yamada-sexta/touitomamout-next.git
+cd ./touitomamout-next
+bun i
+```
+
+Finally, run the program from source:
+
+```sh
 bun dev
 ```
 
 ## Configuration
 
-You will also need to configure your environment variables. Create a `.env` file in the root directory of the project or set the environment variables in your deployment environment.
+Touitomamout uses environment variables to connect to social platforms
+and optional integrations. Create a `.env` file in the root directory
+of the project (or configure these in your deployment environment).
 
-Here is an example `.env` file:
+Example `.env`:
 
 ```env
 #--- 𝕏 (Twitter) Account Credentials (Required Handle, Optional Login) ---#
@@ -78,4 +108,6 @@ MISSKEY_ACCESS_CODE=YourMisskeyApiToken # Generate this in Settings > API
 DISCORD_WEBHOOK_URL=https://discord.com/api/webhooks/1234567890/abcde-fghij
 ```
 
-Refer to the [Configuration](./Configuration) page for detailed information on setting up environment variables and customizing synchronization settings.
+Refer to the [Configuration](./Configuration) page for detailed
+information on available options, recommended values, and
+customization of synchronization settings.

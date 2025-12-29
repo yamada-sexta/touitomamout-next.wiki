@@ -93,19 +93,19 @@ These variables control the scope of data synchronization.
 
 These settings control the application's runtime behavior and local storage.
 
-| Variable                 |     Default     | Description                                                                                       |
-| :----------------------- | :-------------: | :------------------------------------------------------------------------------------------------ |
-| `DAEMON`                 |     `true`      | Set to `true` to run continuously at intervals; set to `false` for a single execution.            |
-| `SYNC_FREQUENCY_MIN`     |      `30`       | The interval (in minutes) between synchronization checks when in daemon mode.                     |
-| `DATABASE_PATH`          |  `data.sqlite`  | The file path for the local SQLite database used to track sync state.                             |
-| `TOUITOMAMOUT_DEBUG`     |     `false`     | Enables verbose debug logging for troubleshooting.                                                |
-| `MAX_CONSECUTIVE_CACHED` |       `2`       | Maximum number of consecutive cached posts before forcing a sync check.                           |
-| `FORCE_SYNC_POSTS`       |     `false`     | Forces synchronization of posts even if they were previously synced.                              |
-| `HANDLE_RETWEETS`        |    `repost`     | How to handle retweets: `embed` (quote), `repost` (boost/repost), or `none` (skip).               |
-| `X_EMB_FIX`              | `fxtwitter.com` | Twitter embed fix service to use: `vxtwitter.com`, `fxtwitter.com`, or `fixupx.com`.              |
-| `BSKY_EMB_FIX`           |  `fxbsky.app`   | Bluesky embed fix service to use.                                                                 |
-| `CRON_JOB_SCHEDULE`      |     (none)      | Cron expression for scheduling sync jobs (e.g., `0 */2 * * *`). Leave empty to disable cron mode. |
-| `HISTORICAL_SYNC_LIMIT`  |   (unlimited)   | Maximum number of historical posts to sync. Set to a number to limit backfill.                    |
+| Variable                 |     Default     | Description                                                                                                                                   |
+| :----------------------- | :-------------: | :-------------------------------------------------------------------------------------------------------------------------------------------- |
+| `DAEMON`                 |     `true`      | Set to `true` to run continuously at intervals; set to `false` for a single execution.                                                        |
+| `SYNC_FREQUENCY_MIN`     |      `30`       | The interval (in minutes) between synchronization, effective only when `DEMON` is set to true                                                 |
+| `DATABASE_PATH`          |  `data.sqlite`  | The file path for the local SQLite database used to track sync state.                                                                         |
+| `TOUITOMAMOUT_DEBUG`     |     `false`     | Enables verbose debug logging for troubleshooting.                                                                                            |
+| `MAX_CONSECUTIVE_CACHED` |       `2`       | Maximum number of consecutive cached posts before forcing a sync check.                                                                       |
+| `FORCE_SYNC_POSTS`       |     `false`     | Forces synchronization of posts even if they were previously synced.                                                                          |
+| `HANDLE_RETWEETS`        |    `repost`     | How to handle retweets: `embed` (quote), `repost` (boost/repost), or `none` (skip).                                                           |
+| `X_EMB_FIX`              | `fxtwitter.com` | Twitter embed fix service to use: `vxtwitter.com`, `fxtwitter.com`, or `fixupx.com`.                                                          |
+| `BSKY_EMB_FIX`           |  `fxbsky.app`   | Bluesky embed fix service to use.                                                                                                             |
+| `CRON_JOB_SCHEDULE`      |     (none)      | Cron expression for scheduling jobs. Leave empty to disable cron mode. When set it overwrites `SYNC_FREQUENCY_MIN` |
+| `HISTORICAL_SYNC_LIMIT`  |   (unlimited)   | Maximum number of historical posts to sync. Set to a number to limit backfill.                                                                |
 
 ## Multi-Account Setup
 

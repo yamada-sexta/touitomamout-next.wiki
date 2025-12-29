@@ -43,7 +43,7 @@ bun run ./src/index.ts
 ### Local Development
 
 ```bash
-bun --watch ./src/index.ts
+bun dev
 ```
 
 > This will restart the application automatically on file changes.

@@ -46,8 +46,6 @@ bun run ./src/index.ts
 bun dev
 ```
 
-> This will restart the application automatically on file changes.
-
 ## Configuration
 
 You will also need to configure your environment variables. Create a `.env` file in the root directory of the project or set the environment variables in your deployment environment.

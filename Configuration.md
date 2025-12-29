@@ -101,7 +101,7 @@ These settings control the application's runtime behavior and local storage.
 | `TOUITOMAMOUT_DEBUG`     |     `false`     | Enables verbose debug logging for troubleshooting.                                            |
 | `MAX_CONSECUTIVE_CACHED` |       `2`       | Maximum number of consecutive cached posts before forcing a sync check.                       |
 | `FORCE_SYNC_POSTS`       |     `false`     | Forces synchronization of posts even if they were previously synced.                          |
-| `HANDLE_RETWEETS`        |    `repost`     | How to handle retweets: `embed` (quote), `repost` (boost/repost), or `none` (skip).           |
+| `HANDLE_RETWEETS`        |    `repost`     | How to handle retweets: `embed` (quote), `repost` (boost/repost), or `none` (skip). (WIP)     |
 | `X_EMB_FIX`              | `fxtwitter.com` | Twitter embed fix service to use: `vxtwitter.com`, `fxtwitter.com`, or `fixupx.com`.          |
 | `BSKY_EMB_FIX`           |  `fxbsky.app`   | Bluesky embed fix service to use.                                                             |
 | `CRON_JOB_SCHEDULE`      |     (none)      | Cron expression for scheduling jobs. Leave empty to disable cron mode.                        |

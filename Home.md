@@ -15,7 +15,6 @@ touitomamout/
 ├── docker-compose.yml
 ├── .env
 └── data/
-    └── next/
 ```
 
 Create a `docker-compose.yml` file with the following content:
@@ -28,7 +27,7 @@ services:
     restart: unless-stopped
     env_file: ".env"
     environment:
-      - STORAGE_DIR=/data
+      - DATABASE_PATH=/data/database.sqlite
     volumes:
       - ./data:/data
 ```

@@ -62,7 +62,7 @@ Create a `.env` file in the same directory as the downloaded binary,
 similar to the Docker example, or set the corresponding environment
 variables in your system.
 
-Then run the `.exe` from PowerShell or Command Prompt:
+Then double click to execute or run the `.exe` from PowerShell or Command Prompt:
 
 ```powershell
 ./touitomamout-windows-[arch].exe

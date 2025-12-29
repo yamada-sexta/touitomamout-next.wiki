@@ -14,9 +14,9 @@ These variables configure the Twitter account used as the source for synchroniza
 
 > **Important Notes:**
 >
-> * **Authentication:** While `TWITTER_USERNAME` and `TWITTER_PASSWORD` are optional, they are **highly recommended**. Without authentication, synchronization may be severely rate-limited or non-functional.
-> * **Account Safety:** Using a dedicated secondary "burner" account for authentication is advised to mitigate risks associated with automated scraping.
-> * **MFA Limitations:** Accounts with Multi-Factor Authentication (MFA) enabled cannot be used, as the scraper does not support MFA verification.
+> - **Authentication:** While `TWITTER_USERNAME` and `TWITTER_PASSWORD` are optional, they are **highly recommended**. Without authentication, synchronization may be severely rate-limited or non-functional.
+> - **Account Safety:** Using a dedicated secondary "burner" account for authentication is advised to mitigate risks associated with automated scraping.
+> - **MFA Limitations:** Accounts with Multi-Factor Authentication (MFA) enabled cannot be used, as the scraper does not support MFA verification.
 
 ## Destination Platforms
 
@@ -33,10 +33,10 @@ Configure the credentials for the platforms you wish to sync to.
 >
 > 1. Go to your instance's application settings: `https://{yourinstance.tld}/settings/applications/new`.
 > 2. Create a new application with the following scopes:
->    * `read:accounts`: To retrieve your account details.
->    * `write:media`: To upload media files.
->    * `write:statuses`: To publish posts (toots).
->    * `write:accounts`: To update profile information.
+>    - `read:accounts`: To retrieve your account details.
+>    - `write:media`: To upload media files.
+>    - `write:statuses`: To publish posts (toots).
+>    - `write:accounts`: To update profile information.
 > 3. Copy the generated token and assign it to `MASTODON_ACCESS_TOKEN`.
 
 ### Bluesky
@@ -93,22 +93,27 @@ These variables control the scope of data synchronization.
 
 These settings control the application's runtime behavior and local storage.
 
-| Variable             |    Default    | Description                                                                            |
-| :------------------- | :-----------: | :------------------------------------------------------------------------------------- |
-| `DAEMON`             |    `true`     | Set to `true` to run continuously at intervals; set to `false` for a single execution. |
-| `SYNC_FREQUENCY_MIN` |     `30`      | The interval (in minutes) between synchronization checks when in daemon mode.          |
-| `API_RATE_LIMIT`     |     `30`      | The maximum number of requests allowed per defined period.                             |
-| `DATABASE_PATH`      | `data.sqlite` | The file path for the local SQLite database used to track sync state.                  |
-| `SYNC_DRY_RUN`       |    `false`    | If `true`, processes data but **does not** post to destination platforms.              |
-| `TOUITOMAMOUT_DEBUG` |    `false`    | Enables verbose debug logging for troubleshooting.                                     |
+| Variable                 |     Default     | Description                                                                                       |
+| :----------------------- | :-------------: | :------------------------------------------------------------------------------------------------ |
+| `DAEMON`                 |     `true`      | Set to `true` to run continuously at intervals; set to `false` for a single execution.            |
+| `SYNC_FREQUENCY_MIN`     |      `30`       | The interval (in minutes) between synchronization checks when in daemon mode.                     |
+| `DATABASE_PATH`          |  `data.sqlite`  | The file path for the local SQLite database used to track sync state.                             |
+| `TOUITOMAMOUT_DEBUG`     |     `false`     | Enables verbose debug logging for troubleshooting.                                                |
+| `MAX_CONSECUTIVE_CACHED` |       `2`       | Maximum number of consecutive cached posts before forcing a sync check.                           |
+| `FORCE_SYNC_POSTS`       |     `false`     | Forces synchronization of posts even if they were previously synced.                              |
+| `HANDLE_RETWEETS`        |    `repost`     | How to handle retweets: `embed` (quote), `repost` (boost/repost), or `none` (skip).               |
+| `X_EMB_FIX`              | `fxtwitter.com` | Twitter embed fix service to use: `vxtwitter.com`, `fxtwitter.com`, or `fixupx.com`.              |
+| `BSKY_EMB_FIX`           |  `fxbsky.app`   | Bluesky embed fix service to use.                                                                 |
+| `CRON_JOB_SCHEDULE`      |     (none)      | Cron expression for scheduling sync jobs (e.g., `0 */2 * * *`). Leave empty to disable cron mode. |
+| `HISTORICAL_SYNC_LIMIT`  |   (unlimited)   | Maximum number of historical posts to sync. Set to a number to limit backfill.                    |
 
 ## Multi-Account Setup
 
 Touitomamout-next supports synchronizing multiple Twitter accounts to different destination platforms. To set up multiple accounts, you can duplicate the environment variable blocks for each account, appending a numerical suffix to the variable names for each additional account.
 
-* The first account uses variables with no number suffix.
-* The second account uses variables with the suffix 1.
-* The third account uses variables with the suffix 2, and so on.
+- The first account uses variables with no number suffix.
+- The second account uses variables with the suffix 1.
+- The third account uses variables with the suffix 2, and so on.
 
 You can mix and match which platforms each account posts as well.
 
@@ -122,7 +127,7 @@ BLUESKY_IDENTIFIER=first-handle.bsky.social
 BLUESKY_PASSWORD=xxxx-xxxx-xxxx-xxxx
 DISCORD_WEBHOOK_URL=https://discord.com/api/webhooks/111111111/xxxxxxxxxx
 
-# SECOND ACCOUNT (1) 
+# SECOND ACCOUNT (1)
 TWITTER_HANDLE1=SecondXHandle
 # This account will post to Mastodon (using the default instance: mastodon.social)
 MASTODON_ACCESS_TOKEN1=yyyyyyyyyyyyyyyyyy

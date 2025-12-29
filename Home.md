@@ -56,6 +56,18 @@ Then run:
 ./touitomamout-[platform]-[arch]
 ```
 
+#### Windows
+
+Create a `.env` file in the same directory as the downloaded binary,
+similar to the Docker example, or set the corresponding environment
+variables in your system.
+
+Then run the `.exe` from PowerShell or Command Prompt:
+
+```powershell
+./touitomamout-windows-[arch].exe
+```
+
 ### Local Development
 
 First, make sure you have [Bun](https://bun.sh/) installed.

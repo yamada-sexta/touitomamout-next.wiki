@@ -8,3 +8,4 @@ Here are an overview of the Touitomamout features.
 | **Bluesky**  | ✅   | ✅            | ✅     | ✅   | ✅      |
 | **Misskey**  | ✅   | ✅            | ✅     | ✅   | ✅      |
 | **Discord**  | ✅   | ✅ (embedded) | ❌     | ❌   | ❌      |
+| **Tumblr**   | ✅   | ✅            | ✅     | ✅   | ❌      |

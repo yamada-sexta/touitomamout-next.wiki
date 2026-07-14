@@ -74,43 +74,82 @@ Configure the credentials for the platforms you wish to sync to.
 > 2. Navigate to `Integrations -> Webhooks -> New Webhook`.
 > 3. Select the newly created webhook and click `Copy Webhook URL`.
 
+### Tumblr
+
+| Variable                 | Default | Description                                 |
+| :----------------------- | :-----: | :------------------------------------------ |
+| `TUMBLR_CONSUMER_KEY`    |   N/A   | The OAuth consumer key for your Tumblr app. |
+| `TUMBLR_CONSUMER_SECRET` |   N/A   | The OAuth consumer secret for your app.     |
+| `TUMBLR_TOKEN`           |   N/A   | The OAuth access token for the target blog. |
+| `TUMBLR_TOKEN_SECRET`    |   N/A   | The OAuth access-token secret for the blog. |
+
+A destination is enabled when all of its required credentials are present. Mastodon can also be explicitly disabled with `SYNC_MASTODON=false`.
+
 ## Synchronization Settings
 
 These variables control the scope of data synchronization.
 
-| Variable                   | Default | Description                                                         |
-| :------------------------- | :-----: | :------------------------------------------------------------------ |
-| `SYNC_MASTODON`            | `true`  | Enables synchronization to Mastodon.                                |
-| `SYNC_BLUESKY`             | `true`  | Enables synchronization to Bluesky.                                 |
-| `SYNC_POSTS`               | `true`  | Enables synchronization of posts/tweets.                            |
-| `SYNC_PROFILE_NAME`        | `true`  | Enables synchronization of the profile display name.                |
-| `SYNC_PROFILE_DESCRIPTION` | `true`  | Enables synchronization of the biography/description.               |
-| `SYNC_PROFILE_PICTURE`     | `true`  | Enables synchronization of the profile avatar.                      |
-| `SYNC_PROFILE_HEADER`      | `true`  | Enables synchronization of the profile banner image.                |
-| `BACKDATE_BLUESKY_POSTS`   | `true`  | Sets the creation date on Bluesky to match the original tweet date. |
+| Variable                     |  Default   | Description                                                                                  |
+| :--------------------------- | :--------: | :------------------------------------------------------------------------------------------- |
+| `SYNC_MASTODON`              |   `true`   | Enables synchronization to Mastodon when its credentials are configured.                     |
+| `SYNC_BLUESKY`               |   `true`   | Legacy setting currently not enforced; omit Bluesky credentials to disable that destination. |
+| `SYNC_POSTS`                 |   `true`   | Enables synchronization of posts/tweets.                                                     |
+| `SYNC_RETWEETS`              |   `true`   | Includes retweets. Set to `false` to skip them before destination handling.                  |
+| `HANDLE_RETWEETS`            |  `repost`  | Controls retweets on destinations: `repost`, `embed`, or `none`.                             |
+| `POST_APPEND`                |   (none)   | Appends account-specific text to newly mirrored post text, separated by a blank line.        |
+| `POST_BREAK`                 | whitespace | Regular-expression pattern used to recognize boundaries when splitting an over-length post.  |
+| `SYNC_PROFILE_NAME`          |   `true`   | Enables synchronization of the profile display name.                                         |
+| `SYNC_PROFILE_DESCRIPTION`   |   `true`   | Enables synchronization of the biography/description.                                        |
+| `SYNC_PROFILE_PICTURE`       |   `true`   | Enables synchronization of the profile avatar.                                               |
+| `FORCE_SYNC_PROFILE_PICTURE` |  `false`   | Uploads the profile avatar even when the cached image has not changed.                       |
+| `SYNC_PROFILE_HEADER`        |   `true`   | Enables synchronization of the profile banner image.                                         |
+| `FORCE_SYNC_PROFILE_HEADER`  |  `false`   | Uploads the profile banner even when the cached image has not changed.                       |
+| `BACKDATE_BLUESKY_POSTS`     |   `true`   | Uses the original tweet date for mirrored Bluesky posts.                                     |
+
+### Appending Text to Posts
+
+Use `POST_APPEND` to add a standard string, such as a set of hashtags, to the end of newly mirrored post text:
+
+```env
+POST_APPEND="#example #hashtags"
+```
+
+- Touitomamout trims whitespace around the configured value and inserts a blank line between the original text and the appended text.
+- Quote values containing `#`; otherwise, an environment-file parser may treat the hashtags as comments.
+- The appended text participates in normal platform length handling. If a post must be split, it appears at the end of the final text chunk.
+- Media-only posts use the appended text as their post text.
+- Embedded quoted-post content is not modified. Native reposts/reblogs do not gain text because they republish an existing destination post.
+- The setting applies to posts mirrored after it is configured; it does not edit posts that were already synchronized.
+
+`POST_APPEND` follows the same account-numbering convention as destination credentials. There is no global fallback between accounts: use `POST_APPEND` for the first account, `POST_APPEND1` for the second, `POST_APPEND2` for the third, and so on.
 
 ## System & Daemon Configuration
 
 These settings control the application's runtime behavior and local storage.
 
-| Variable                 |    Default    | Description                                                                                   |
-| :----------------------- | :-----------: | :-------------------------------------------------------------------------------------------- |
-| `DAEMON`                 |    `true`     | Set to `true` to run continuously at intervals; set to `false` for a single execution.        |
-| `SYNC_FREQUENCY_MIN`     |     `30`      | The interval (in minutes) between synchronization, effective only when `DEMON` is set to true |
-| `DATABASE_PATH`          | `data.sqlite` | The file path for the local SQLite database used to track sync state.                         |
-| `TOUITOMAMOUT_DEBUG`     |    `false`    | Enables verbose debug logging for troubleshooting.                                            |
-| `MAX_CONSECUTIVE_CACHED` |      `2`      | Maximum number of consecutive cached posts before forcing a sync check.                       |
-| `FORCE_SYNC_POSTS`       |    `false`    | Forces synchronization of posts even if they were previously synced.                          |
-| `CRON_JOB_SCHEDULE`      |    (none)     | Cron expression for scheduling jobs. Leave empty to disable cron mode.                        |
-| `HISTORICAL_SYNC_LIMIT`  |  (unlimited)  | Maximum number of historical posts to sync. Set to a number to limit backfill.                |
+| Variable                 |     Default     | Description                                                                                                                   |
+| :----------------------- | :-------------: | :---------------------------------------------------------------------------------------------------------------------------- |
+| `DAEMON`                 |     `true`      | Set to `true` to run continuously at intervals; set to `false` for a single execution.                                        |
+| `SYNC_FREQUENCY_MIN`     |      `30`       | The interval (in minutes) between synchronization, effective only when `DAEMON` is `true` and no cron schedule is configured. |
+| `DATABASE_PATH`          |  `data.sqlite`  | The file path for the local SQLite database used to track sync state.                                                         |
+| `TOUITOMAMOUT_DEBUG`     |     `false`     | Enables verbose debug logging for troubleshooting.                                                                            |
+| `MAX_CONSECUTIVE_CACHED` |       `2`       | Stops the current scan after this many consecutive already-cached posts.                                                      |
+| `FORCE_SYNC_POSTS`       |     `false`     | Rechecks posts marked as synced; destination caches can still skip posts already created there.                               |
+| `CRON_JOB_SCHEDULE`      |     (none)      | Cron expression for scheduling jobs. When set, cron scheduling takes precedence over daemon intervals.                        |
+| `HISTORICAL_SYNC_LIMIT`  |   (unlimited)   | Maximum number of posts examined during the first sync after startup.                                                         |
+| `X_EMB_FIX`              | `fxtwitter.com` | Domain used for fallback X post embeds: `fxtwitter.com`, `vxtwitter.com`, or `fixupx.com`.                                    |
 
 ## Multi-Account Setup
 
-Touitomamout-next supports synchronizing multiple Twitter accounts to different destination platforms. To set up multiple accounts, you can duplicate the environment variable blocks for each account, appending a numerical suffix to the variable names for each additional account.
+Touitomamout-next supports synchronizing multiple Twitter accounts to different destination platforms. Account-specific variables are `TWITTER_HANDLE`, `POST_APPEND`, and all destination credential variables. Duplicate those variables for each account and append a numerical suffix for each additional account.
+
+Source login variables (`TWITTER_USERNAME` and `TWITTER_PASSWORD`) and synchronization/system settings remain global and do not receive an account suffix.
 
 - The first account uses variables with no number suffix.
 - The second account uses variables with the suffix 1.
 - The third account uses variables with the suffix 2, and so on.
+- Account numbers must be contiguous; do not define `TWITTER_HANDLE2` without also defining `TWITTER_HANDLE1`.
+- An account only uses its own `POST_APPEND` value. For example, `POST_APPEND` is not inherited by the account configured with `TWITTER_HANDLE1`.
 
 You can mix and match which platforms each account posts as well.
 
@@ -119,6 +158,7 @@ It might be a bit confusing to just read about it, so here is a sample `.env` fi
 ```env
 # FIRST ACCOUNT (0)
 TWITTER_HANDLE=FirstXHandle
+POST_APPEND="#firstAccount"
 # This account will post to Bluesky and Discord
 BLUESKY_IDENTIFIER=first-handle.bsky.social
 BLUESKY_PASSWORD=xxxx-xxxx-xxxx-xxxx
@@ -126,11 +166,13 @@ DISCORD_WEBHOOK_URL=https://discord.com/api/webhooks/111111111/xxxxxxxxxx
 
 # SECOND ACCOUNT (1)
 TWITTER_HANDLE1=SecondXHandle
+POST_APPEND1="#secondAccount"
 # This account will post to Mastodon (using the default instance: mastodon.social)
 MASTODON_ACCESS_TOKEN1=yyyyyyyyyyyyyyyyyy
 
 # THIRD ACCOUNT (2)
 TWITTER_HANDLE2=ThirdXHandle
+# POST_APPEND2 is intentionally omitted, so this account gets no appended text.
 # This account will post to Misskey
 MISSKEY_INSTANCE2=https://misskey.io
 MISSKEY_ACCESS_CODE2=zzzzzzzzzzzzzzzzzzzzzz

@@ -101,6 +101,10 @@ TWITTER_HANDLE=YourXHandle
 TWITTER_USERNAME=your_x_username
 TWITTER_PASSWORD=YourXPassword
 
+# Optional text appended to posts from the first account.
+# Keep hashtag values quoted so they are not parsed as comments.
+POST_APPEND="#example #hashtags"
+
 #--- ☁️ Bluesky Credentials (Optional) ---#
 # If not set, BLUESKY_INSTANCE defaults to "bsky.social".
 BLUESKY_INSTANCE=bsky.social
@@ -118,6 +122,12 @@ MISSKEY_ACCESS_CODE=YourMisskeyApiToken # Generate this in Settings > API
 
 #--- 🇩 Discord Webhook (Optional) ---#
 DISCORD_WEBHOOK_URL=https://discord.com/api/webhooks/1234567890/abcde-fghij
+
+#--- 🅣 Tumblr Credentials (Optional) ---#
+TUMBLR_CONSUMER_KEY=YourTumblrConsumerKey
+TUMBLR_CONSUMER_SECRET=YourTumblrConsumerSecret
+TUMBLR_TOKEN=YourTumblrOAuthToken
+TUMBLR_TOKEN_SECRET=YourTumblrOAuthTokenSecret
 ```
 
 Refer to the [Configuration](./Configuration) page for detailed

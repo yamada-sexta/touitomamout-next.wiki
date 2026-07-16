@@ -34,40 +34,6 @@ services:
       - ./data:/data
 ```
 
-### Run with Binary Release
-
-Download the latest binary from the
-[releases page](https://github.com/yamada-sexta/touitomamout-next/releases).
-
-#### Linux / macOS
-
-Make the file executable:
-
-```sh
-chmod +x ./touitomamout-[platform]-[arch]
-```
-
-Create a `.env` file similar to the Docker example, or set the
-corresponding environment variables in your shell.
-
-Then run:
-
-```sh
-./touitomamout-[platform]-[arch]
-```
-
-#### Windows
-
-Create a `.env` file in the same directory as the downloaded binary,
-similar to the Docker example, or set the corresponding environment
-variables in your system.
-
-Then double click to execute or run the `.exe` from PowerShell or Command Prompt:
-
-```powershell
-./touitomamout-windows-[arch].exe
-```
-
 ### Local Development
 
 First, make sure you have [Bun](https://bun.sh/) installed.
